@@ -19,18 +19,23 @@ interface Experience {
   techStack?: string[];
 }
 
+// jsDelivr's GitHub endpoint rejects the devicon repo for exceeding its 50 MB package limit,
+// so any icon it hasn't already cached 403s. The npm package is small enough to serve, and pinning
+// the version keeps a renamed file (like the AWS wordmark in 2.18) from breaking an icon again.
+const DEVICON_ICONS_URL = "https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons";
+
 const techLogos: Record<string, string> = {
-  "AWS": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
-  "Next.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
-  "TypeScript": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-plain.svg",
-  "PostgreSQL": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-plain.svg",
-  "Playwright": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg",
-  "Docker": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-plain.svg",
-  "Node.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-plain.svg",
-  "Tailwind": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
-  "Redis": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg",
-  "React": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-  "Python": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+  "AWS": `${DEVICON_ICONS_URL}/amazonwebservices/amazonwebservices-original.svg`,
+  "Next.js": `${DEVICON_ICONS_URL}/nextjs/nextjs-original.svg`,
+  "TypeScript": `${DEVICON_ICONS_URL}/typescript/typescript-plain.svg`,
+  "PostgreSQL": `${DEVICON_ICONS_URL}/postgresql/postgresql-plain.svg`,
+  "Playwright": `${DEVICON_ICONS_URL}/playwright/playwright-original.svg`,
+  "Docker": `${DEVICON_ICONS_URL}/docker/docker-plain.svg`,
+  "Node.js": `${DEVICON_ICONS_URL}/nodejs/nodejs-plain.svg`,
+  "Tailwind": `${DEVICON_ICONS_URL}/tailwindcss/tailwindcss-original.svg`,
+  "Redis": `${DEVICON_ICONS_URL}/redis/redis-original.svg`,
+  "React": `${DEVICON_ICONS_URL}/react/react-original.svg`,
+  "Python": `${DEVICON_ICONS_URL}/python/python-original.svg`,
 };
 
 const experiences: Experience[] = [
