@@ -32,7 +32,6 @@ export type CaseStudy = {
   company: string;
   role: string;
   year: string;
-  oneLiner: string;
   headline: string;
   summary: string;
   cover: CaseStudyCover;
@@ -46,10 +45,9 @@ const ECHOS: CaseStudy = {
   company: 'Clover Labs',
   role: 'Software Engineer',
   year: '2026',
-  oneLiner: 'Agentic creative engine that turns one winning video into hundreds of on-brand variants.',
   headline: 'One winning video. Hundreds of on-brand variants.',
   summary:
-    'Echos is an agentic creative engine for short-form video. Agents find proven formats, branch them into variants, publish across TikTok and Instagram, and let performance signals pick what runs next.',
+    'Generate Millions of Views with AI. Echos uses AI agents to create, remix & mass-publish short-form content across hundreds of TikTok and Instagram accounts.',
   cover: { logo: '/projects/echos/logo.svg', tint: ['#f7f5ff', '#e9e3ff'] },
   stats: [
     { value: '100M+', label: 'Organic views' },
@@ -137,10 +135,10 @@ const REDROVER: CaseStudy = {
   company: 'Clover Labs',
   role: 'Software Engineer',
   year: '2026',
-  oneLiner: 'AI search agents that rank brands on Google and get them cited by ChatGPT.',
   headline: 'Rank on Google. Get cited by AI.',
+  // A no-break space keeps the dash from wrapping onto its own line.
   summary:
-    'RedRover is an AI search platform. Agents publish content, join Reddit conversations and track citations, so brands rank on Google and show up in ChatGPT, Claude, Gemini and Perplexity answers.',
+    'Rank #1 in AI Search. RedRover uses AI agents to mass-publish content\u00a0— helping brands rank across Google, ChatGPT, and Reddit.',
   cover: { logo: '/projects/redrover/logo.png', tint: ['#fff8f2', '#ffe8d6'] },
   stats: [
     { value: '60K+', label: 'Articles published' },

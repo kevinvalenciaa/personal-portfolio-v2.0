@@ -102,7 +102,7 @@ function NextCaseStudyLink({ study }: { study: CaseStudy }) {
       <div className="flex flex-col gap-2">
         <p className="text-eyebrow uppercase text-muted-foreground">Next project</p>
         <p className="text-headline font-semibold text-title">{study.name}</p>
-        <p className="text-[0.9375rem] text-muted-foreground">{study.oneLiner}</p>
+        <p className="text-[0.9375rem] text-muted-foreground">{study.summary}</p>
       </div>
       <ArrowRight className="size-5 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:translate-x-1 group-hover:text-foreground" />
     </Link>
