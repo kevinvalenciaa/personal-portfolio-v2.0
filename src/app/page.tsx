@@ -2,7 +2,6 @@ import HeroHeader from "@/components/sections/HeroHeader";
 import Experiences from "@/components/sections/Experiences";
 import Projects from "@/components/sections/Projects";
 import BlogsSection from "@/components/sections/Blogs";
-import SkillsAndSponsors from "@/components/sections/SkillsAndSponsors";
 import Footer from "@/components/sections/NewsletterFooter";
 import { FadeInSection } from "@/components/ui/fade-in-section";
 
@@ -17,9 +16,6 @@ export default function Home() {
         </FadeInSection>
         <FadeInSection>
           <Projects />
-        </FadeInSection>
-        <FadeInSection>
-          <SkillsAndSponsors />
         </FadeInSection>
         <FadeInSection>
           <BlogsSection />
