@@ -77,7 +77,6 @@ const BlogsSection = () => {
 
   return (
     <section className="relative z-50 bg-background">
-      <div className="dashed-separator"></div>
       <div className="relative p-3">
         <h2 className="text-lg font-semibold text-title select-none">Thought Experiments.</h2>
       </div>
