@@ -29,6 +29,7 @@ export type CaseStudyCover = {
 export type CaseStudy = {
   slug: CaseStudySlug;
   name: string;
+  status: 'Live' | 'Building';
   company: string;
   role: string;
   year: string;
@@ -42,6 +43,7 @@ export type CaseStudy = {
 const ECHOS: CaseStudy = {
   slug: 'echos',
   name: 'Echos',
+  status: 'Live',
   company: 'Clover Labs',
   role: 'Software Engineer',
   year: '2026',
@@ -132,6 +134,7 @@ const ECHOS: CaseStudy = {
 const REDROVER: CaseStudy = {
   slug: 'redrover',
   name: 'RedRover',
+  status: 'Live',
   company: 'Clover Labs',
   role: 'Software Engineer',
   year: '2026',
@@ -203,6 +206,10 @@ export const CASE_STUDIES: Record<CaseStudySlug, CaseStudy> = {
 };
 
 export const CASE_STUDY_SLUGS = Object.keys(CASE_STUDIES) as CaseStudySlug[];
+
+export function caseStudyHref(slug: CaseStudySlug) {
+  return `/projects/${slug}`;
+}
 
 function isCaseStudySlug(slug: string): slug is CaseStudySlug {
   return CASE_STUDY_SLUGS.includes(slug as CaseStudySlug);

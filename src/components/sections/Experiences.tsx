@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { ChevronDown, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { CASE_STUDIES, type CaseStudySlug } from "@/config/case-studies";
+import { CaseStudyCard } from "@/components/case-study/case-study-card";
 
 interface Experience {
   id: string;
@@ -16,6 +18,7 @@ interface Experience {
   isFullTime?: boolean;
   isOpenSource?: boolean;
   description?: string[];
+  projects?: CaseStudySlug[];
   techStack?: string[];
 }
 
@@ -52,6 +55,7 @@ const experiences: Experience[] = [
       "On track to hit $50M ARR in 2026.",
       "We're profitability obsessed, and proudly Canadian 🍁.",
     ],
+    projects: ["redrover", "echos"],
     techStack: ["AWS", "Next.js", "TypeScript", "PostgreSQL", "Playwright", "Docker", "Node.js", "Tailwind", "Redis"],
   },
   {
@@ -195,6 +199,19 @@ const Experiences = () => {
                           </motion.li>
                         ))}
                       </ul>
+
+                      {exp.projects && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.3, delay: 0.15 }}
+                          className="grid grid-cols-2 gap-2 mb-6"
+                        >
+                          {exp.projects.map((slug) => (
+                            <CaseStudyCard key={slug} study={CASE_STUDIES[slug]} />
+                          ))}
+                        </motion.div>
+                      )}
 
                       {exp.techStack && (
                         <motion.div
