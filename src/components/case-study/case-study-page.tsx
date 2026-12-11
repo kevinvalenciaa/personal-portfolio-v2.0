@@ -1,9 +1,9 @@
 import { Fragment, type CSSProperties } from 'react';
-import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { nextCaseStudy, type CaseStudy, type CaseStudyChapter } from '@/config/case-studies';
+import { caseStudyHref, nextCaseStudy, type CaseStudy, type CaseStudyChapter } from '@/config/case-studies';
 import { FadeInSection } from '@/components/ui/fade-in-section';
-import { CaseStudyCover } from './case-study-cover';
+import { TransitionLink } from '@/components/page-transition/transition-link';
+import { CaseStudyCover, caseStudyCoverTransitionName } from './case-study-cover';
 import { CaseStudyMediaGroup } from './case-study-media';
 
 // Wider than the 690px home column so visuals and copy can sit side by side.
@@ -22,13 +22,13 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
       <div className="dashed-content-lines" aria-hidden="true" />
       <div className="relative mx-2 sm:mx-8 md:mx-auto md:w-[calc(100%-var(--content-gutter))] md:max-w-[var(--content-max-width)]">
         <nav className="p-3">
-          <Link
+          <TransitionLink
             href="/"
             className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="size-3.5" />
             Back
-          </Link>
+          </TransitionLink>
         </nav>
         <div className="dashed-separator" />
         <CaseStudyHero study={study} />
@@ -51,7 +51,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
 function CaseStudyHero({ study }: { study: CaseStudy }) {
   return (
     <section className={ROW_LAYOUT}>
-      <CaseStudyCover study={study} size="hero" />
+      <CaseStudyCover study={study} size="hero" transitionName={caseStudyCoverTransitionName(study.slug)} />
       <div className="flex flex-col gap-5">
         <p className="text-eyebrow uppercase text-muted-foreground">
           {study.name} · {study.company}
@@ -98,13 +98,13 @@ function ChapterRow({ chapter, number }: { chapter: CaseStudyChapter; number: nu
 
 function NextCaseStudyLink({ study }: { study: CaseStudy }) {
   return (
-    <Link href={`/projects/${study.slug}`} className="group flex items-center justify-between gap-6 p-3 py-8 lg:py-10">
+    <TransitionLink href={caseStudyHref(study.slug)} className="group flex items-center justify-between gap-6 p-3 py-8 lg:py-10">
       <div className="flex flex-col gap-2">
         <p className="text-eyebrow uppercase text-muted-foreground">Next project</p>
         <p className="text-headline font-semibold text-title">{study.name}</p>
         <p className="text-[0.9375rem] text-muted-foreground">{study.summary}</p>
       </div>
       <ArrowRight className="size-5 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:translate-x-1 group-hover:text-foreground" />
-    </Link>
+    </TransitionLink>
   );
 }

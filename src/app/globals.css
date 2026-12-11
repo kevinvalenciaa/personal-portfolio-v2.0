@@ -136,6 +136,24 @@
   }
 }
 
+/* Page transitions (see PageTransitionProvider): an opened project's cover grows into its page hero while the pages crossfade. */
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+::view-transition-group(*.case-study-cover) {
+  border-radius: 9px;
+  overflow: clip;
+}
+
+/* The card cover is wider than the hero cover; fill the morphing box instead of letterboxing either snapshot. */
+::view-transition-old(*.case-study-cover),
+::view-transition-new(*.case-study-cover) {
+  height: 100%;
+  object-fit: cover;
+}
+
 @layer base {
   * {
     @apply border-border;
