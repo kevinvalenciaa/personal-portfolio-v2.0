@@ -247,7 +247,10 @@ const HeroHeader = () => {
             transition={{ duration: 0.3, ease: 'easeOut', delay: 0.6 }}
           >
             <p className="text-[0.875rem] leading-[1.6]">
-              Hey! I&apos;m Kevin, a Toronto-based CS student at Queen&apos;s University focused on AI and obsessed with building full-stack AI products. Currently, I&apos;m a software engineer at Clover Labs <span className="whitespace-nowrap">(<a href="https://www.linkedin.com/posts/mattespoz_its-official-clover-labs-is-the-fastest-activity-7356360002451726338-n4V7?utm_source=share&utm_medium=member_desktop&rcm=ACoAADznI0gBv8H0a0vVr2CpHkYl7TNQwDWxpCs" target="_blank" rel="noopener noreferrer" className="relative inline-block after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-current after:transition-all after:duration-300 hover:after:w-full">Canada&apos;s fastest growing startup</a>)</span>, while building a startup in the PropTech space.
+              Hey! I&apos;m Kevin, a Toronto-based CS student at Queen&apos;s University focused on AI and obsessed with building full-stack AI products.
+            </p>
+            <p className="text-[0.875rem] leading-[1.6]">
+              Currently, I&apos;m a software engineer at Clover Labs <span className="whitespace-nowrap">(<a href="https://www.linkedin.com/posts/mattespoz_its-official-clover-labs-is-the-fastest-activity-7356360002451726338-n4V7?utm_source=share&utm_medium=member_desktop&rcm=ACoAADznI0gBv8H0a0vVr2CpHkYl7TNQwDWxpCs" target="_blank" rel="noopener noreferrer" className="relative inline-block after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-current after:transition-all after:duration-300 hover:after:w-full">Canada&apos;s fastest growing startup</a>)</span>, while building a startup in the PropTech space.
             </p>
           </motion.div>
 
