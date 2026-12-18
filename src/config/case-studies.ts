@@ -141,7 +141,7 @@ const REDROVER: CaseStudy = {
   headline: 'Rank on Google. Get cited by AI.',
   // A no-break space keeps the dash from wrapping onto its own line.
   summary:
-    'Rank #1 in AI Search. RedRover uses AI agents to mass-publish content\u00a0— helping brands rank across Google, ChatGPT, and Reddit.',
+    'Rank #1 in AI Search. RedRover’s AI agents crawl the live web and mass-publish content\u00a0— helping brands rank across Google, ChatGPT, and Reddit. Powered by RoverFox, our own cloud browser and proxy fleet.',
   cover: { logo: '/projects/redrover/logo.png', tint: ['#fff8f2', '#ffe8d6'] },
   stats: [
     { value: '60K+', label: 'Articles published' },
@@ -153,7 +153,7 @@ const REDROVER: CaseStudy = {
       title: 'One view of organic growth',
       bullets: [
         'Published posts, impressions, organic traffic and attributed revenue on one dashboard.',
-        'A daily posting streak shows the agents shipping every day.',
+        'Every number is refreshed by daily crawls of Google, ChatGPT, Gemini and Reddit.',
       ],
       media: [
         {
@@ -166,15 +166,39 @@ const REDROVER: CaseStudy = {
       ],
     },
     {
-      title: 'SEO and Reddit',
+      title: 'RoverFox: browsers for agents',
       bullets: [
-        'Agents publish keyword-targeted articles and join the Reddit threads buyers read.',
-        'Every ranked post is tracked by subreddit, ownership and traffic value.',
+        'Our own cloud of Camoufox and Brave browsers that agents drive over Playwright, autoscaled across AWS regions on live capacity.',
+        'Every session keeps one identity: a real device fingerprint, a geo-matched residential IP, and cookies and storage that persist between runs.',
+        'Sessions are routed by region and load, workers drain before scale-in, and every browser streams a live view.',
       ],
       media: [
         {
-          src: '/projects/redrover/seo-rankings.webp',
-          alt: 'RedRover SEO rankings table of ranked Reddit posts with subreddit, ownership, status and traffic value.',
+          src: '/projects/redrover/roverfox-session.webp',
+          alt: 'Illustration of a RoverFox browser session: Camoufox on a macOS fingerprint, a residential proxy in Austin, Texas, WebRTC and timezone matching the proxy, and persisted storage.',
+          width: 648,
+          height: 660,
+          kind: 'graphic',
+        },
+        {
+          src: '/projects/redrover/roverfox-fleet.webp',
+          alt: 'Illustration of the RoverFox browser fleet: Mac and Linux workers in us-east-2 and ca-central-1, each running Camoufox and Brave browsers, with one worker draining.',
+          width: 650,
+          height: 634,
+          kind: 'graphic',
+        },
+      ],
+    },
+    {
+      title: 'Search the live web',
+      bullets: [
+        'Runs tracked prompts through ChatGPT and Gemini every day and parses each answer’s cited sources into citation rate and share of voice.',
+        'Captures AI answers and Google results in real browsers from any US location, with the source panel as proof.',
+      ],
+      media: [
+        {
+          src: '/projects/redrover/llm-rankings.webp',
+          alt: 'RedRover LLM rankings with AI visits, mention rate, citation rate and share of voice above a metrics chart.',
           width: 2400,
           height: 1707,
           kind: 'screenshot',
@@ -182,15 +206,16 @@ const REDROVER: CaseStudy = {
       ],
     },
     {
-      title: 'AI search',
+      title: 'Crawling Reddit and the web',
       bullets: [
-        'Tracks AI visits, mention rate, citation rate and share of voice.',
-        'Shows which sources LLMs cite, so new content targets the gaps.',
+        'Re-crawls every ranked thread on a freshness schedule: every 4 hours while it is new, weekly once it settles.',
+        'Sticky residential sessions and adaptive backoff keep crawls polite and reliable at tens of thousands of requests a run.',
+        'Crawls brand sites into LLM-ready markdown and matches new threads to each brand with embeddings and pgvector.',
       ],
       media: [
         {
-          src: '/projects/redrover/llm-rankings.webp',
-          alt: 'RedRover LLM rankings with AI visits, mention rate, citation rate and share of voice above a metrics chart.',
+          src: '/projects/redrover/seo-rankings.webp',
+          alt: 'RedRover SEO rankings table of ranked Reddit posts with subreddit, ownership, status and traffic value.',
           width: 2400,
           height: 1707,
           kind: 'screenshot',
