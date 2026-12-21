@@ -1,6 +1,6 @@
 import React from 'react';
 
-import claudeCodeTokens from '@/data/claude-code-tokens.json';
+import type { ClaudeCodeTokensReport } from '@/lib/claude-code-tokens';
 import { type ActivityCalendar, calendarWeeks } from './activity-calendar';
 
 type GithubContributionsResponse = {
@@ -11,17 +11,25 @@ type GithubContributionsResponse = {
 const GITHUB_LEVEL_THRESHOLDS = [1, 4, 7, 10];
 
 export function useGithubCalendar() {
+  return useFetchedCalendar('/api/github', githubCalendar);
+}
+
+export function useClaudeCodeCalendar() {
+  return useFetchedCalendar('/api/claude-code', claudeCodeCalendar);
+}
+
+function useFetchedCalendar<Response>(url: string, toCalendar: (response: Response) => ActivityCalendar) {
   const [calendar, setCalendar] = React.useState<ActivityCalendar | null>(null);
 
   React.useEffect(() => {
-    fetch('/api/github')
+    fetch(url)
       .then((response) => {
-        if (!response.ok) throw new Error(`GitHub contributions request failed: ${response.status}`);
-        return response.json() as Promise<GithubContributionsResponse>;
+        if (!response.ok) throw new Error(`${url} request failed: ${response.status}`);
+        return response.json() as Promise<Response>;
       })
-      .then((contributions) => setCalendar(githubCalendar(contributions)))
+      .then((body) => setCalendar(toCalendar(body)))
       .catch((error) => console.error(error));
-  }, []);
+  }, [url, toCalendar]);
 
   return calendar;
 }
@@ -36,10 +44,10 @@ function githubCalendar(contributions: GithubContributionsResponse): ActivityCal
   };
 }
 
-/** Daily totals written by `npm run tokens:sync`, shown up to today in the time zone they were counted in. */
-export function claudeCodeCalendar(): ActivityCalendar {
-  const countsByDate = new Map(claudeCodeTokens.days.map((day) => [day.date, day.tokens]));
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: claudeCodeTokens.timeZone }).format(new Date());
+/** Daily totals shown up to today in the time zone they were counted in. */
+function claudeCodeCalendar(report: ClaudeCodeTokensReport): ActivityCalendar {
+  const countsByDate = new Map(report.days.map((day) => [day.date, day.tokens]));
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: report.timeZone }).format(new Date());
   const weeks = calendarWeeks(countsByDate, today);
   const activeCounts = weeks.flat().map((day) => day.count).filter((count) => count > 0);
 
