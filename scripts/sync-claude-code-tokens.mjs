@@ -76,7 +76,8 @@ async function main() {
     .filter(([, tokens]) => tokens > 0)
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([date, tokens]) => ({ date, tokens }));
-  const report = { updatedOn: toLocalDate(new Date()), timeZone: TIME_ZONE, days };
+  // No run timestamp: a sync that finds no new usage leaves the file byte-for-byte unchanged.
+  const report = { timeZone: TIME_ZONE, days };
 
   await writeFile(OUTPUT_FILE, `${JSON.stringify(report, null, 2)}\n`);
   const total = days.reduce((sum, day) => sum + day.tokens, 0);
