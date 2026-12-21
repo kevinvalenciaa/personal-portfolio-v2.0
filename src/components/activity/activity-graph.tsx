@@ -5,7 +5,7 @@ import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 
 import { cn } from '@/lib/utils';
 import type { ActivityCalendar } from './activity-calendar';
-import { claudeCodeCalendar, useGithubCalendar } from './activity-data';
+import { useClaudeCodeCalendar, useGithubCalendar } from './activity-data';
 import { ActivityHeatmap } from './activity-heatmap';
 import { ACTIVITY_SOURCES, type ActivitySourceId, NEXT_SOURCE } from './activity-sources';
 
@@ -15,7 +15,7 @@ const TOGGLE_ENTRANCE_DELAY_S = 1.2;
 export function ActivityGraph() {
   const [sourceId, setSourceId] = React.useState<ActivitySourceId>('github');
   const githubCalendar = useGithubCalendar();
-  const claudeCalendar = React.useMemo(claudeCodeCalendar, []);
+  const claudeCalendar = useClaudeCodeCalendar();
   const calendars: Record<ActivitySourceId, ActivityCalendar | null> = { github: githubCalendar, claude: claudeCalendar };
   const calendar = calendars[sourceId];
 
