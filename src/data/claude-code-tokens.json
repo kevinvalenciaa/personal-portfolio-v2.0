@@ -1,5 +1,4 @@
 {
-  "updatedOn": "2026-12-20",
   "timeZone": "America/Toronto",
   "days": [
     {
@@ -204,7 +203,7 @@
     },
     {
       "date": "2026-12-20",
-      "tokens": 412832496
+      "tokens": 417283881
     }
   ]
 }
