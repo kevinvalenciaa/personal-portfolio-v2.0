@@ -1,10 +1,9 @@
 import React from 'react';
 
 import type { ClaudeCodeTokensReport } from '@/lib/claude-code-tokens';
-import { type ActivityCalendar, calendarWeeks } from './activity-calendar';
+import { type ActivityCalendar, calendarWeeks, yearToDateTotal } from './activity-calendar';
 
 type GithubContributionsResponse = {
-  totalContributions: number;
   weeks: { contributionDays: { contributionCount: number; date: string }[] }[];
 };
 
@@ -37,9 +36,10 @@ function useFetchedCalendar<Response>(url: string, toCalendar: (response: Respon
 function githubCalendar(contributions: GithubContributionsResponse): ActivityCalendar {
   const days = contributions.weeks.flatMap((week) => week.contributionDays);
   const countsByDate = new Map(days.map((day) => [day.date, day.contributionCount]));
+  const lastDate = days[days.length - 1].date;
   return {
-    weeks: calendarWeeks(countsByDate, days[days.length - 1].date),
-    total: contributions.totalContributions,
+    weeks: calendarWeeks(countsByDate, lastDate),
+    totalThisYear: yearToDateTotal(countsByDate, lastDate),
     levelThresholds: GITHUB_LEVEL_THRESHOLDS,
   };
 }
@@ -53,7 +53,7 @@ function claudeCodeCalendar(report: ClaudeCodeTokensReport): ActivityCalendar {
 
   return {
     weeks,
-    total: activeCounts.reduce((sum, count) => sum + count, 0),
+    totalThisYear: yearToDateTotal(countsByDate, today),
     levelThresholds: quartileThresholds(activeCounts),
   };
 }
