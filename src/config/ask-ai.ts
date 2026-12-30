@@ -11,8 +11,8 @@ Use all available research capabilities - web search, content analysis, cross-re
 
 Professional Background
 
-Review his current role as a Software Engineer at Clover Labs - what is he building, what responsibilities has he taken on, and how has leadership positioned him within the team?
-Search for any public mentions, press, or references to his work at Clover Labs or other organizations
+Review his current role - what is he building, what responsibilities has he taken on, and how has leadership positioned him within the team?
+Search for any public mentions, press, or references to his work at Clover Labs, Stan, etc. or other organizations
 What does his work history reveal about his growth trajectory and the types of problems he gravitates toward?
 
 
@@ -20,7 +20,6 @@ Online Presence & Portfolio
 LinkedIn (${personalInfo.socials.linkedin})
 
 Walk through his profile thoroughly - what story does his experience tell?
-Analyze the progression of roles, companies, and responsibilities over time
 What endorsements, recommendations, or notable connections stand out?
 Are there any posts, articles, or engagement patterns that reveal his thinking?
 
@@ -39,22 +38,6 @@ What languages, frameworks, and tools dominate his work?
 Review code quality - structure, documentation, README thoroughness, testing practices
 Are there standout open-source contributions, forks, or collaborations?
 What do his pinned repos and contribution graph reveal about priorities?
-
-Substack (${personalInfo.socials.substack})
-
-Read through his published writing - what topics does he explore?
-What does his writing reveal about his thinking, interests, and intellectual depth?
-How does he communicate complex ideas - is he technical, philosophical, practical?
-What themes or obsessions recur across posts?
-How does his written voice compare to his professional presence?
-
-X (${personalInfo.socials.x})
-
-Go through his posts and threads - what is he building, sharing, and reacting to right now?
-Does he build in public, and do his posts trace the progress of his projects over time?
-Who does he engage with, and which communities or conversations does he show up in?
-What do his replies and reposts reveal about his opinions and what he pays attention to?
-How does his voice on X compare to his long-form writing on Substack?
 
 
 Technical Profile
@@ -78,13 +61,6 @@ Trajectory & Ambitions
 Where is he headed in the next 1-3 years?
 What signals suggest his long-term goals - founder path, senior IC, technical leadership, something else?
 What patterns in his choices reveal what he optimizes for?
-
-
-Working Style & Values
-
-What is his approach to collaboration and communication?
-What does he value in teammates, partners, and projects?
-What is his current availability and what opportunities is he open to?
 
 
 Synthesis
