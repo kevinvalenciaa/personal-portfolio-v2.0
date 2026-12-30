@@ -14,10 +14,14 @@ export const personalInfo = {
     'Currently building at the intersection of core platform, GTM workflows, and customer fulfillment at Clover Labs, a portfolio of AI growth agents.',
   ],
   interests: 'Outside of work, I enjoy reading, exploring new places, and learning Japanese philosophy.',
-  /** Named in the intro, where hovering each lights it up in its own colours. */
-  school: { name: "Queen's University", colors: ['#002452', '#fabd0f', '#b90e31'] },
-  // The logo's green, lifted enough to stand apart from the surrounding text.
-  employer: { name: 'Clover Labs', colors: ['#189578'] },
+  /** Named in the intro and interests, where hovering each lights it up in its own colours. */
+  spotlitNames: [
+    { name: "Queen's University", colors: ['#002452', '#fabd0f', '#b90e31'] },
+    // The logo's green, lifted enough to stand apart from the surrounding text.
+    { name: 'Clover Labs', colors: ['#189578'] },
+    // The red of Japan's flag.
+    { name: 'Japanese', colors: ['#bc002d'] },
+  ],
   githubUsername: 'kevinvalenciaa',
   cloverLabsLink: 'https://www.linkedin.com/posts/mattespoz_its-official-clover-labs-is-the-fastest-activity-7356360002451726338-n4V7?utm_source=share&utm_medium=member_desktop&rcm=ACoAADznI0gBv8H0a0vVr2CpHkYl7TNQwDWxpCs',
   socials: {

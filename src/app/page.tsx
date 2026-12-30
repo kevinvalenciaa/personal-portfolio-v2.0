@@ -15,7 +15,7 @@ export default function Home() {
       <PageHeader
         title={personalInfo.name}
         actions={<AskAi />}
-        description={[...personalInfo.intro.map((paragraph) => withSpotlights(paragraph)), personalInfo.interests]}
+        description={[...personalInfo.intro, personalInfo.interests].map((paragraph) => withSpotlights(paragraph))}
       />
 
       <div className="py-10 lg:py-12">
@@ -54,9 +54,9 @@ export default function Home() {
   );
 }
 
-const SPOTLIT_NAMES: readonly SpotlitName[] = [personalInfo.school, personalInfo.employer];
+const SPOTLIT_NAMES: readonly SpotlitName[] = personalInfo.spotlitNames;
 
-/** Lights up each of the school and employer in its own colours wherever the text names them. */
+/** Lights up each spotlit name in its own colours wherever the text names it. */
 function withSpotlights(text: string) {
   const nameAlternatives = SPOTLIT_NAMES.map(({ name }) => escapeRegExp(name)).join('|');
   // A capturing split keeps each matched name in the result, between the text around it.
