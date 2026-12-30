@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { personalInfo } from '@/config/personal';
 
 const query = `
   query($username: String!) {
@@ -32,7 +33,7 @@ export async function GET() {
       },
       body: JSON.stringify({
         query,
-        variables: { username: 'kevinvalenciaa' },
+        variables: { username: personalInfo.githubUsername },
       }),
       cache: 'no-store', // Disable fetch caching
     });

@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { personalInfo } from '@/config/personal';
 import { motion } from 'framer-motion';
+import '../legacy.css';
 
 // Smooth spring-like easing for React Flow feel
 const smoothEase = [0.22, 1, 0.36, 1] as const;

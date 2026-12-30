@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
-import { PageTransitionProvider } from "@/components/page-transition/page-transition-provider";
+import { Geist } from "next/font/google";
+import { personalInfo } from "@/config/personal";
 import "./globals.css";
 
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+
 export const metadata: Metadata = {
-  title: "Kevin Valencia | Engineer",
-  description: "Full stack developer who loves building clean, modern websites and apps.",
+  title: {
+    default: `${personalInfo.name} | Engineer`,
+    template: `%s | ${personalInfo.name}`,
+  },
+  description: personalInfo.intro.join(' '),
   icons: {
     icon: "/favicon-portfolio.png",
     apple: "/favicon-portfolio.png",
@@ -17,10 +23,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="antialiased">
-        <PageTransitionProvider>{children}</PageTransitionProvider>
-      </body>
+    <html lang="en" className={geist.variable}>
+      <body>{children}</body>
     </html>
   );
 }
