@@ -1,5 +1,6 @@
 import { ActivityGraph } from '@/components/activity/activity-graph';
 import { AskAi } from '@/components/site/ask-ai';
+import { EntryGroup } from '@/components/site/entry-group';
 import { ListItem } from '@/components/site/list-item';
 import { PageHeader } from '@/components/site/page-header';
 import { PageShell } from '@/components/site/page-shell';
@@ -35,20 +36,17 @@ export default function Home() {
           />
         </ul>
 
-        <section className="flex flex-col gap-4">
-          <h2>Work</h2>
-          <ul className="flex list-none flex-col gap-4">
-            {ROLE_SLUGS.map((slug) => (
-              <ListItem
-                key={slug}
-                title={ROLES[slug].company}
-                description={ROLES[slug].title}
-                aside={ROLES[slug].period}
-                href={ROLES[slug].website.href}
-              />
-            ))}
-          </ul>
-        </section>
+        <EntryGroup title="Work">
+          {ROLE_SLUGS.map((slug) => (
+            <ListItem
+              key={slug}
+              title={ROLES[slug].company}
+              description={ROLES[slug].title}
+              aside={ROLES[slug].period}
+              href={ROLES[slug].website.href}
+            />
+          ))}
+        </EntryGroup>
       </div>
 
       <SiteFooter />
