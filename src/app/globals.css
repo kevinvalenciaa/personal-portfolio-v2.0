@@ -70,3 +70,32 @@
     cursor: default;
   }
 }
+
+/* Each block of the page rises into place on first load, a beat after the one above it. */
+@utility fade-up-in-turn {
+  @media (prefers-reduced-motion: no-preference) {
+    & > * {
+      /* Backwards fill holds the hidden start through the delay, then lets go, so no transform lingers afterwards. */
+      animation: fade-up 0.8s cubic-bezier(0.21, 0.47, 0.32, 0.98) calc(var(--fade-order, 0) * 120ms) backwards;
+    }
+
+    & > :nth-child(2) {
+      --fade-order: 1;
+    }
+
+    & > :nth-child(3) {
+      --fade-order: 2;
+    }
+
+    & > :nth-child(n + 4) {
+      --fade-order: 3;
+    }
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

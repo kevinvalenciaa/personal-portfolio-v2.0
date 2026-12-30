@@ -11,7 +11,7 @@ import { personalInfo } from '@/config/personal';
 
 export default function Home() {
   return (
-    <PageShell section="personal">
+    <PageShell section="personal" className="fade-up-in-turn">
       <PageHeader
         title={personalInfo.name}
         actions={<AskAi />}
